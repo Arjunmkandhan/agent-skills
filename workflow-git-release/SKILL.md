@@ -1,12 +1,22 @@
-﻿---
+---
 name: workflow-git-release
-description: Use when creating branches, commits, pull requests, or changelogs to enforce conventional commits and release hygiene.
+description: Prepare branches, commits, pull requests, and releases with reviewable scope, accurate change communication, and recoverable delivery steps.
 ---
 
-# Workflow Git Release
+# Git and Release Workflow
 
-## Rules
-1. 
+Make changes easy to understand, test, deploy, and revert. Follow the repository's existing conventions before imposing a new one.
+
+## Change management
+
+- Inspect status and existing work before editing. Preserve unrelated user changes and do not rewrite shared history without explicit authorization.
+- Keep commits coherent and buildable where practical. Describe the behavior change and intent; use conventional commits only when the repository already requires them.
+- In a pull request, include the user-facing impact, implementation notes that aid review, validation actually run, rollout/rollback considerations, and linked issue context when supplied.
+- For releases, identify compatibility risks, migrations, configuration changes, feature flags, observability, and the rollback path before proceeding.
+- Never put secrets, generated local state, or unrelated formatting churn into a commit merely to make it look complete.
+
+Read [references/release-readiness.md](references/release-readiness.md) when preparing a production release or an irreversible migration.
 
 ## Verification
-- 
+
+- Confirm the diff contains only intended changes and that the documented validation corresponds to the final commit/artifact.

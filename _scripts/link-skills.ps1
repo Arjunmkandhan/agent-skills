@@ -1,34 +1,42 @@
-# run it whenever you add a new skill folder. It uses Windows Directory Junctions so it works without Administrator privileges:
-$SkillsRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$Targets = @(
-    "$HOME\.claude\skills",
-    "$HOME\.agents\skills",
-    "$HOME\.config\opencode\skills",
-    "$HOME\.gemini\antigravity\skills"
+[CmdletBinding()]
+param(
+    [string]$SkillsRoot = (Split-Path -Parent $PSScriptRoot),
+    [string[]]$AdditionalTargets = @()
 )
 
-$SkillDirs = Get-ChildItem -Path $SkillsRoot -Directory | Where-Object {
-    -not $_.Name.StartsWith("_") -and (Test-Path (Join-Path $_.FullName "SKILL.md"))
+$ErrorActionPreference = 'Stop'
+$defaultTargets = @(
+    (Join-Path $HOME '.codex\skills'),
+    (Join-Path $HOME '.claude\skills'),
+    (Join-Path $HOME '.agents\skills'),
+    (Join-Path $HOME '.config\opencode\skills'),
+    (Join-Path $HOME '.gemini\antigravity\skills')
+)
+$targets = @($defaultTargets + $AdditionalTargets | Select-Object -Unique)
+$skillDirectories = Get-ChildItem -LiteralPath $SkillsRoot -Directory | Where-Object {
+    -not $_.Name.StartsWith('_') -and (Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf)
 }
 
-foreach ($target in $Targets) {
+$created = 0
+$skipped = 0
+foreach ($target in $targets) {
     New-Item -ItemType Directory -Path $target -Force | Out-Null
-
-    foreach ($skill in $SkillDirs) {
+    foreach ($skill in $skillDirectories) {
         $linkPath = Join-Path $target $skill.Name
-
-        if (Test-Path $linkPath) {
-            $item = Get-Item $linkPath -Force
-            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
-                cmd /c rmdir "$linkPath" | Out-Null
-            } else {
-                Write-Warning "Skipped $linkPath (non-junction directory already exists)"
+        if (Test-Path -LiteralPath $linkPath) {
+            $existing = Get-Item -LiteralPath $linkPath -Force
+            $existingTarget = @($existing.Target) -join '; '
+            if ($existing.LinkType -eq 'Junction' -and $existingTarget -eq $skill.FullName) {
                 continue
             }
+            Write-Warning "Skipped existing path: $linkPath"
+            $skipped++
+            continue
         }
-
         New-Item -ItemType Junction -Path $linkPath -Target $skill.FullName | Out-Null
+        $created++
     }
 }
 
-Write-Host "Linked $($SkillDirs.Count) skills across all agent directories." -ForegroundColor Green
+Write-Host "Linked $created skill folders; skipped $skipped existing paths." -ForegroundColor Green
+Write-Host 'Use -AdditionalTargets with a platform-specific skills directory (for example, a repository .github\skills directory).' -ForegroundColor DarkGray

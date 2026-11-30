@@ -1,12 +1,27 @@
-﻿---
+---
 name: test-browser-e2e
-description: Use when running Playwright or browser automation to visually inspect localhost pages and test end-to-end user flows.
+description: Build or run browser end-to-end tests for critical user journeys with stable, user-visible assertions.
 ---
 
-# Test Browser E2e
+# Browser End-to-End Testing
 
-## Rules
-1. 
+Use browser tests to protect high-value journeys and integration boundaries, not to duplicate unit-test coverage.
+
+## Test design
+
+- Start from a user outcome: sign in, checkout, a key mutation, permission boundary, or regression path. Keep each test independent and state its prerequisites.
+- Prefer accessible roles, labels, and durable test IDs for selectors. Never target layout position, generated class names, or arbitrary timing.
+- Seed known test data through supported APIs or fixtures. Keep credentials and secrets out of recordings, screenshots, and committed configuration.
+- Await observable readiness (network response, enabled control, page state) rather than using fixed sleeps. Stub only dependencies that are outside the behavior being tested.
+- Capture traces, screenshots, console errors, and relevant server logs on failure; retain artifacts long enough to diagnose flakes.
+
+## Execution
+
+- Run a fast, deterministic smoke suite on each relevant change and reserve broad device/browser matrices for CI or release gates.
+- Treat flaky tests as defects: identify the environmental or synchronization assumption before retrying repeatedly.
+
+Read [references/e2e-test-boundaries.md](references/e2e-test-boundaries.md) when selecting coverage or debugging flakes.
 
 ## Verification
-- 
+
+- Run locally in the same configuration used by CI when feasible, then verify failure artifacts are useful by intentionally breaking one assertion.

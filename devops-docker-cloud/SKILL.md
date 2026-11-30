@@ -1,12 +1,28 @@
-﻿---
+---
 name: devops-docker-cloud
-description: Use when writing Dockerfiles, Compose stacks, or CI/CD workflows to enforce multi-stage builds, health checks, and secret hygiene.
+description: Build containerized services and delivery workflows with reproducible builds, safe configuration, and production-ready operations.
 ---
 
-# Devops Docker Cloud
+# Containers and Cloud Delivery
 
-## Rules
-1. 
+Optimize for repeatable delivery and recovery, not only a successful local build.
+
+## Build and runtime
+
+- Use a minimal, pinned base image appropriate to the runtime; separate build dependencies from the final image when it meaningfully reduces attack surface or size.
+- Make builds reproducible with lockfiles and explicit build inputs. Do not bake secrets, environment-specific configuration, or credentials into images or build logs.
+- Run as a non-root user where compatible, expose only required ports, and handle signals for graceful shutdown.
+- Configure readiness separately from liveness when dependencies or warm-up make that distinction meaningful. Set CPU, memory, timeout, and concurrency behavior based on measured workload.
+
+## Delivery
+
+- Treat infrastructure and deployment configuration as reviewable code. Separate immutable artifact promotion from environment configuration.
+- Prefer progressive rollout and observable rollback for customer-facing workloads. Document the health signal that decides promotion or rollback.
+- Supply chain controls should include source provenance, dependency/image scanning, and least-privilege runtime identity in proportion to the deployment's risk.
+
+Read [references/release-operability.md](references/release-operability.md) for deployment gates and incident-ready configuration.
 
 ## Verification
-- 
+
+- Build from a clean context, run the image as its configured user, and exercise health checks plus graceful termination.
+- Validate that a missing secret, unavailable dependency, and a failed rollout produce safe, diagnosable behavior.

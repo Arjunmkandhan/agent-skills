@@ -1,12 +1,27 @@
-﻿---
+---
 name: mobile-android-compose
-description: Use when building Android apps in Kotlin and Jetpack Compose with StateFlow, unidirectional data flow, and Material 3.
+description: Build Android applications in Kotlin and Jetpack Compose with lifecycle-aware state, adaptive UI, and resilient local behavior.
 ---
 
-# Mobile Android Compose
+# Android Compose
 
-## Rules
-1. 
+Keep UI declarative and state ownership explicit. Design around lifecycle changes, process death, and variable device conditions rather than the emulator's happy path.
+
+## Architecture
+
+- Hoist state to the lowest shared owner and expose immutable UI state plus explicit events. Keep one-off effects (navigation, messages) separate from renderable state.
+- Use lifecycle-aware collection and make ViewModels responsible for screen-level state, not composables or global singletons.
+- Model loading, empty, content, error, and retry states deliberately. Persist user-visible work that must survive process death or offline intervals.
+- Use repositories to isolate data sources. Request permissions in context and degrade gracefully when they are unavailable.
+
+## UI and quality
+
+- Use Material 3/the product design system consistently, adaptive layouts, semantic labels, and touch targets appropriate to Android.
+- Keep expensive transformations out of frequently recomposed paths; use stable keys for lists and measure before introducing optimization complexity.
+- Test state reducers/ViewModels separately from Compose, then test critical accessibility and navigation flows on device configurations that matter.
+
+Read [references/android-state-and-resilience.md](references/android-state-and-resilience.md) for state ownership and persistence choices.
 
 ## Verification
-- 
+
+- Exercise rotation, background/foreground, process recreation where relevant, no-network behavior, permission denial, and at least one narrow and one large-screen layout.
