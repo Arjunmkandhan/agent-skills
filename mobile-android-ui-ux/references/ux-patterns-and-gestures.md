@@ -155,7 +155,19 @@ Implementation notes:
 - Test gesture Back with predictive animation, button Back where available, and root Back-to-home.
 - Do not put irreversible business logic in Back handling.
 
-## 8. Feedback and failure patterns
+## 8. Persistent mini-surfaces and expanded task views
+
+A compact persistent surface is useful when a task remains active while the user navigates elsewhere—for example, media playback, an active download, a recording, or a multi-step cart. It is not a universal requirement.
+
+- Keep the mini-surface compact and informative: current item/task identity, meaningful progress/status, and a small number of high-value controls.
+- Place it where it does not collide with the navigation bar, gesture insets, snackbars, or IME. Preserve the user's access to the app's main navigation.
+- Tapping the mini-surface can expand to a full player/detail sheet or screen; an upward swipe may be an optional shortcut, not the only route.
+- Define collapse, dismiss, Back, and navigation behavior. Do not lose the active task when the user changes destinations.
+- Keep the mini and expanded views connected to the same state owner/source of truth. Avoid two independent playback/progress states.
+- Do not keep a persistent strip visible after the task has ended or when it provides no useful action.
+- Test small screens, landscape/large windows, keyboard visibility, accessibility, and system insets.
+
+## 9. Feedback and failure patterns
 
 | Situation | Helpful response |
 |---|---|
@@ -170,7 +182,7 @@ Implementation notes:
 
 Optimistic UI is suitable when the operation can be safely rolled back or reconciled. Do not simulate success for irreversible operations or treat an unconfirmed network response as persisted truth.
 
-## 9. Product-pattern inspection worksheet
+## 10. Product-pattern inspection worksheet
 
 When studying Google Photos, Gmail, Spotify, Drive, Keep, Files, or another product, record:
 - Product/version/platform and date observed.
