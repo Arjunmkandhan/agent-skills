@@ -1,6 +1,6 @@
 # Android Interaction Pattern Reference
 
-This reference complements [mobile-android-product-ux](../SKILL.md). Choose patterns based on user intent, frequency, risk, and platform conventions. No pattern is mandatory merely because it exists.
+This reference complements [archived mobile-android-product-ux](../SKILL.archived.md). Choose patterns based on user intent, frequency, risk, and platform conventions. No pattern is mandatory merely because it exists.
 
 ## 1. Action placement decision
 

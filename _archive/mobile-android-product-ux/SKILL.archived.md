@@ -3,9 +3,11 @@ name: mobile-android-product-ux
 description: Design and implement complete, discoverable, accessible Android product experiences with thoughtful actions, selection, menus, gestures, navigation, stateful interactions, and independently maintainable features.
 ---
 
-# Android Product UX and Interaction Design
+# Archived: Android Product UX and Interaction Design
 
-Build an app that is useful, predictable, and pleasant to operate—not merely attractive in a screenshot. Treat every screen as a collection of user goals, information, actions, states, and recovery paths. Pair this skill with [andriod-app-dev-modern-ui](../mobile-modern-ui-andriod-app-dev/SKILL.md) for visual direction and [mobile-android-compose](../mobile-android-compose/SKILL.md) for lifecycle-aware Compose architecture.
+> This intermediate skill has been merged into [mobile-android-ui-ux](../../mobile-android-ui-ux/SKILL.md).
+
+Build an app that is useful, predictable, and pleasant to operate—not merely attractive in a screenshot. Treat every screen as a collection of user goals, information, actions, states, and recovery paths. Pair this skill with [andriod-app-dev-modern-ui](../../mobile-modern-ui-andriod-app-dev/SKILL.archived.md) for visual direction and [mobile-android-compose](../mobile-android-compose/SKILL.md) for lifecycle-aware Compose architecture.
 
 ## 1. Product-first design
 

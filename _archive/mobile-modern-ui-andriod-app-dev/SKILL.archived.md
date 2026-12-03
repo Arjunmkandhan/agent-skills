@@ -3,7 +3,9 @@ name: andriod-app-dev-modern-ui
 description: Design and implement polished, distinctive, production-ready Android app interfaces with Kotlin and Jetpack Compose. Creates cohesive light and dark themes, thoughtful layouts, reusable components, and platform-native experiences while avoiding generic AI-generated visual patterns.
 ---
 
-# Android App Modern UI
+# Archived: Android App Modern UI
+
+> This historical skill has been superseded by [mobile-android-ui-ux](../../mobile-android-ui-ux/SKILL.md).
 
 Create Android interfaces that feel intentionally designed by an experienced product design team. The goal is not to make every screen flashy or visually complex. The goal is to make each screen clear, distinctive, trustworthy, usable, and consistent.
 

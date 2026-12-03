@@ -1,6 +1,6 @@
 # Android UI Design Reference
 
-This document is the detailed design reference for the `andriod-app-dev-modern-ui` skill. Use it when planning, designing, or implementing Android screens.
+This document is the detailed design reference for the archived `andriod-app-dev-modern-ui` skill. Use it when planning, designing, or implementing Android screens.
 
 The objective is a distinctive, professional interface that feels designed for its product. These are guidelines, not a rigid template. Make deliberate choices and explain meaningful deviations.
 
