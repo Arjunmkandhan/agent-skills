@@ -1,22 +1,44 @@
 ---
 name: workflow-context-budget
-description: Manage coding-agent context efficiently by selecting relevant evidence, summarizing durable facts, and avoiding redundant file loading.
+description: Minimize token usage and context rot by reading compressed project memory first, using targeted file slices, and keeping tool output concise.
 ---
 
-# Context Budget
+# Memory-First Context Budget
 
-Treat context as a working set. Gather enough evidence to make the next decision, then retain a compact record of what future work needs.
+Treat context as a limited working set. Read durable project knowledge before rediscovering it, verify assumptions against source, and retain only high-signal state.
 
-## Practice
+## Startup protocol — before broad search
 
-- Start with repository structure, task-relevant entry points, and targeted search. Read narrow ranges before loading whole generated, lock, or vendor files.
-- Prefer source-of-truth files, test failures, schemas, and runtime evidence over duplicated documentation or speculation.
-- Summarize decisions, constraints, affected files, verification results, and open questions after a meaningful work phase. Link exact paths/identifiers rather than copying large content.
-- Use scripts or tooling for bulk inspection, generation, and validation when they produce a concise result; inspect their scope before executing mutations.
-- Avoid delegating or parallelizing work that shares a tight edit surface unless coordination will reduce, rather than create, merge risk.
+1. Confirm the target repository root and inspect Git status; preserve unrelated user changes.
+2. Check for .agent/memory/. Read handoff.md, project-map.md, and gotchas.md before broad grep, recursive listing, or directory walks.
+3. If .agent/skills/ exists, load only local playbooks relevant to the task.
+4. Read shared SKILLS_INDEX.md once, then open only the 1–3 relevant shared skills.
+5. Never load raw transcripts, trace logs, generated build output, or full lockfiles into active context.
 
-Read [references/handoff-format.md](references/handoff-format.md) when a task must continue in a new session or agent.
+## Read and search discipline
 
-## Verification
+- Prefer exact symbol search and narrow source slices. Do not read more than 250 lines from a file in one pass unless explicitly required.
+- Start with project-map paths, but verify relevant paths and assumptions against the working tree.
+- Exclude vendor, build, cache, generated, minified, and binary directories from broad searches.
+- Prefer source code, tests, schemas, and runtime evidence over duplicated documentation or speculation.
+- Do not repeat discovery when valid memory already answers the question.
 
-- Before implementation, verify that the selected files and assumptions cover the requested behavior; revisit discovery when evidence contradicts the summary.
+## Command and output discipline
+
+- Use quiet test/build options when supported (pytest -q, cargo check -q, ./gradlew test --quiet).
+- Filter long output to relevant errors and summaries while preserving exit codes.
+- Inspect scripts and their mutation scope before execution.
+- Parallelize independent investigation; serialize edits to shared files and assign one owner for memory writes.
+
+## Shared and project boundaries
+
+- Treat shared agent-skills/ as immutable during project execution. Agents may read concurrently without lock conflicts.
+- Store mutable project state only under <project>/.agent/memory/ and project-specific playbooks under <project>/.agent/skills/.
+- Use temporary files followed by atomic replacement where supported. Never write project logs or runtime state into the shared skills directory.
+- Keep secrets, personal data, raw logs, and unverified hypotheses out of memory.
+
+Read references/handoff-format.md for schemas and hard line caps.
+
+## Before finishing
+
+Run workflow-session-retrospective for each meaningful multi-step task. Confirm checks actually ran and report unresolved risks accurately.
