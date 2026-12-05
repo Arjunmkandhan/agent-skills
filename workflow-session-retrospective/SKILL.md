@@ -24,6 +24,8 @@ Run before finishing a multi-step feature, bug fix, investigation, or session wi
 - If no useful memory change exists, leave memory unchanged except for a necessary handoff update.
 - Use temporary-file plus atomic-replace writes where supported; assign one agent as memory owner.
 
+Read [references/distillation-rules.md](references/distillation-rules.md) before compacting project memory.
+
 ## Completion
 
 Confirm all memory files are within caps, referenced paths exist, and the handoff names the exact next action.

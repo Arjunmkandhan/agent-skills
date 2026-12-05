@@ -22,6 +22,8 @@ Create a project-specific playbook when a workflow repeats at least twice or req
 5. Add a one-line pointer under Crystallized Workflows in .agent/memory/project-map.md.
 6. Test on a real change when feasible; otherwise mark it unexercised in the handoff.
 
+Read [references/skill-blueprint.md](references/skill-blueprint.md) before writing a new project playbook.
+
 ## Minimal playbook structure
 
 ```markdown

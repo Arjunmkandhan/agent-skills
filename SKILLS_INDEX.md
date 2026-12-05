@@ -1,6 +1,6 @@
 # Shared Skills Router (Auto-Generated)
 
-> Shared playbooks are read-only during project work. Load only the 1–3 relevant skills; store mutable state in the target project's .agent/ directory.
+> Shared playbooks are read-only during project work. Load only the 1–3 relevant skills; store mutable state in the target project .agent/ directory.
 
 ## Always-on execution loop
 - Start: Read workflow-context-budget/SKILL.md, then target project .agent/memory/ before broad search.
@@ -12,3 +12,33 @@
 
 | Domain | Skill | When to load | Entrypoint |
 | --- | --- | --- | --- |
+| ai | ai-agentic-workflows | Design, implement, or evaluate LLM agent workflows with explicit state, bounded tool use, approvals, and measurable outcomes. | ai-agentic-workflows/SKILL.md |
+| ai | ai-mcp-builder | Build or debug Model Context Protocol servers and tool integrations with stable contracts, least privilege, and observable failures. | ai-mcp-builder/SKILL.md |
+| architecture | architecture-system-design | Design scalable, reliable software systems and service boundaries using explicit requirements, capacity assumptions, failure modes, and operational tradeoffs. | architecture-system-design/SKILL.md |
+| backend | backend-api-architecture | Design or implement production APIs, including REST, GraphQL, and internal services, with clear contracts and operational boundaries. | backend-api-architecture/SKILL.md |
+| backend | backend-auth-payments | Implement or review authentication, authorization, OAuth, payments, and webhooks where identity and financial state require strict controls. | backend-auth-payments/SKILL.md |
+| creativity | creativity-ideation | Generate original, practical product, design, technical, or workflow ideas by reframing constraints and converging on testable options. | creativity-ideation/SKILL.md |
+| db | db-postgres-migrations | Design PostgreSQL schemas, queries, indexes, and safe migrations, especially for production systems with live traffic. | db-postgres-migrations/SKILL.md |
+| devops | devops-docker-cloud | Build containerized services and delivery workflows with reproducible builds, safe configuration, and production-ready operations. | devops-docker-cloud/SKILL.md |
+| ml | ml-pytorch-training | Build or review PyTorch training and evaluation pipelines with reproducible data, trustworthy metrics, and recoverable experiments. | ml-pytorch-training/SKILL.md |
+| mobile | mobile-android-compose | Build Android applications in Kotlin and Jetpack Compose with lifecycle-aware state, adaptive UI, and resilient local behavior. | mobile-android-compose/SKILL.md |
+| mobile | mobile-android-council-audit | Run a read-only, adversarial multi-agent audit of native Android applications. Coordinate specialist reviews of architecture, lifecycle, security, performance, storage, Android compatibility, and worst-case failures; challenge findings for reachability and feasibility; research current platform and dependency risks; and produce an evidence-backed, resumable engineering report without changing application code. | mobile-android-council-audit/SKILL.md |
+| mobile | mobile-android-ui-ux | Design and build user-first, modern Android interfaces and feature-rich experiences with discoverable actions, accessible interactions, adaptive visual systems, and independently maintainable feature slices. | mobile-android-ui-ux/SKILL.md |
+| mobile | mobile-cross-platform | Build Flutter or React Native applications with native-quality interaction, offline-aware state, and platform-specific integration boundaries. | mobile-cross-platform/SKILL.md |
+| sec | sec-vulnerability-audit | Perform authorized security reviews of application code, configuration, and dependencies; report prioritized, reproducible findings. | sec-vulnerability-audit/SKILL.md |
+| stitch | stitch-ui-design | Create or refine implementation-ready web and mobile interface concepts in Google Stitch while preserving product requirements and a coherent design system. | stitch-ui-design/SKILL.md |
+| swarm | swarm-council | Convene a structured ten-perspective council for complex decisions, designs, or reviews, then synthesize evidence, disagreements, and an accountable recommendation. | swarm-council/SKILL.md |
+| test | test-browser-e2e | Build or run browser end-to-end tests for critical user journeys with stable, user-visible assertions. | test-browser-e2e/SKILL.md |
+| test | test-tdd-unit | Design unit and integration tests that specify behavior, protect edge cases, and provide fast feedback while implementing changes. | test-tdd-unit/SKILL.md |
+| ui | ui-accessibility-audit | Audit or implement web UI accessibility using semantic structure, keyboard behavior, accessible names, and user-tested interaction patterns. | ui-accessibility-audit/SKILL.md |
+| ui | ui-frontend-design | Design or implement polished web interfaces with a coherent visual system, responsive behavior, and intentional interaction states. | ui-frontend-design/SKILL.md |
+| web | web-react-nextjs | Build or review React and Next.js applications with clear server/client boundaries, accessible components, and measured performance. | web-react-nextjs/SKILL.md |
+| workflow | workflow-code-reviewer | Review code changes for correctness, regressions, security-relevant behavior, and maintainability; return prioritized, evidence-based findings. | workflow-code-reviewer/SKILL.md |
+| workflow | workflow-context-budget | Minimize token usage and context rot by reading compressed project memory first, using targeted file slices, and keeping tool output concise. | workflow-context-budget/SKILL.md |
+| workflow | workflow-debugger | Diagnose and fix software defects through reproducible evidence, root-cause analysis, narrowly scoped changes, and regression verification. | workflow-debugger/SKILL.md |
+| workflow | workflow-git-release | Prepare branches, commits, pull requests, and releases with reviewable scope, accurate change communication, and recoverable delivery steps. | workflow-git-release/SKILL.md |
+| workflow | workflow-memory-gardener | Prune stale project-memory entries, merge duplicates, and keep durable agent context compact as a codebase evolves. | workflow-memory-gardener/SKILL.md |
+| workflow | workflow-session-retrospective | Compress completed multi-step work into verified project memory updates and a concise handoff for the next coding-agent session. | workflow-session-retrospective/SKILL.md |
+| workflow | workflow-skill-author | Create, update, and validate maintainable agent skills with consistent frontmatter, focused instructions, references, and generated routing metadata. | workflow-skill-author/SKILL.md |
+| workflow | workflow-skill-crystallizer | Convert repeated project implementation patterns into concise local SKILL.md playbooks so future agents can execute them without rediscovery. | workflow-skill-crystallizer/SKILL.md |
+| workflow | workflow-spec-planner | Turn non-trivial software requests into an evidence-based implementation plan with scope, decisions, risks, and verifiable acceptance criteria. | workflow-spec-planner/SKILL.md |

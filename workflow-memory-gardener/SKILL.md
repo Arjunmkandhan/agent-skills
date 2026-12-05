@@ -17,6 +17,8 @@ Run after major refactors, module moves, architecture changes, or when a memory 
 6. Enforce caps: project-map <= 100 lines, gotchas <= 80 lines, handoff <= 40 lines. Prefer fewer lines; never pad.
 7. If a claim cannot be verified, mark it unverified in the handoff rather than silently accepting it.
 
+Read [references/pruning-checklist.md](references/pruning-checklist.md) before pruning or merging memory.
+
 ## Safety and concurrency
 
 - Never store secrets, credentials, personal data, transcripts, or raw logs.

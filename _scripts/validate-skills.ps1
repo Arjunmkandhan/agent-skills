@@ -4,44 +4,79 @@ param(
     [switch]$Strict,
     [switch]$SkipIndex
 )
+
 $ErrorActionPreference = 'Stop'
 $problems = [System.Collections.Generic.List[string]]::new()
 $catalog = [System.Collections.Generic.List[PSCustomObject]]::new()
 $skillDirectories = @(Get-ChildItem -LiteralPath $SkillsRoot -Directory | Where-Object {
     -not $_.Name.StartsWith('_') -and (Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf)
 } | Sort-Object Name)
-if ($skillDirectories.Count -eq 0) { $problems.Add("No skill folders containing SKILL.md were found under $SkillsRoot") }
+
+if ($skillDirectories.Count -eq 0) {
+    $problems.Add("No skill folders containing SKILL.md were found under $SkillsRoot")
+}
+
 foreach ($skill in $skillDirectories) {
     $content = [System.IO.File]::ReadAllText((Join-Path $skill.FullName 'SKILL.md'))
     $frontmatter = [regex]::Match($content, '\A\uFEFF?---\r?\n(?<yaml>.*?)\r?\n---\r?\n', [System.Text.RegularExpressions.RegexOptions]::Singleline)
-    if (-not $frontmatter.Success) { $problems.Add("$($skill.Name): SKILL.md needs YAML frontmatter delimited by ---"); continue }
+    if (-not $frontmatter.Success) {
+        $problems.Add("$($skill.Name): SKILL.md needs YAML frontmatter delimited by ---")
+        continue
+    }
+
     $yaml = $frontmatter.Groups['yaml'].Value
     $nameMatch = [regex]::Match($yaml, '(?m)^name:\s*(?<value>[^\s#]+)\s*$')
     $descriptionMatch = [regex]::Match($yaml, '(?m)^description:\s*(?<value>.+?)\s*$')
-    if (-not $nameMatch.Success) { $problems.Add("$($skill.Name): frontmatter is missing name") }
-    elseif ($nameMatch.Groups['value'].Value -ne $skill.Name) { $problems.Add("$($skill.Name): frontmatter name must match folder name") }
-    if (-not $descriptionMatch.Success -or $descriptionMatch.Groups['value'].Value.Trim().Length -lt 20) { $problems.Add("$($skill.Name): description is missing or too short") }
-    if ($content -match '(?m)^1\.\s*$|(?m)^-\s*$') { $problems.Add("$($skill.Name): contains an unfinished list placeholder") }
+    if (-not $nameMatch.Success) {
+        $problems.Add("$($skill.Name): frontmatter is missing name")
+    } elseif ($nameMatch.Groups['value'].Value -ne $skill.Name) {
+        $problems.Add("$($skill.Name): frontmatter name must match folder name")
+    }
+    if (-not $descriptionMatch.Success -or $descriptionMatch.Groups['value'].Value.Trim().Length -lt 20) {
+        $problems.Add("$($skill.Name): description is missing or too short")
+    }
+    if ($content -match '(?m)^1\.\s*$|(?m)^-\s*$') {
+        $problems.Add("$($skill.Name): contains an unfinished list placeholder")
+    }
+
     foreach ($match in [regex]::Matches($content, '\[[^\]]+\]\((?<target>[^)]+)\)')) {
         $target = $match.Groups['target'].Value
         if ($target -match '^(https?:|mailto:|#)') { continue }
         $relative = ($target -split '#', 2)[0]
         if ([string]::IsNullOrWhiteSpace($relative)) { continue }
         $resolved = Join-Path $skill.FullName ($relative -replace '/', [System.IO.Path]::DirectorySeparatorChar)
-        if (-not (Test-Path -LiteralPath $resolved)) { $problems.Add("$($skill.Name): missing linked resource $target") }
+        if (-not (Test-Path -LiteralPath $resolved)) {
+            $problems.Add("$($skill.Name): missing linked resource $target")
+        }
     }
+
     if ($nameMatch.Success -and $descriptionMatch.Success) {
-        $catalog.Add([PSCustomObject]@{ Domain=($skill.Name -split '-',2)[0]; Name=$nameMatch.Groups['value'].Value.Trim(); Description=$descriptionMatch.Groups['value'].Value.Trim(); Path="$($skill.Name)/SKILL.md" })
+        $catalog.Add([PSCustomObject]@{
+            Domain = ($skill.Name -split '-', 2)[0]
+            Name = $nameMatch.Groups['value'].Value.Trim()
+            Description = $descriptionMatch.Groups['value'].Value.Trim()
+            Path = "$($skill.Name)/SKILL.md"
+        })
     }
 }
+
 if ($Strict) {
+    $rootFullPath = (Resolve-Path -LiteralPath $SkillsRoot).Path.TrimEnd([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
     $allActiveSkillFiles = @(Get-ChildItem -LiteralPath $SkillsRoot -Recurse -Filter 'SKILL.md' -File | Where-Object {
-        $relative = [System.IO.Path]::GetRelativePath($SkillsRoot, $_.FullName)
-        ($relative -split '[\\/]')[0] -notlike '_*'
+        $relative = $_.FullName.Substring($rootFullPath.Length).TrimStart([System.IO.Path]::DirectorySeparatorChar, [System.IO.Path]::AltDirectorySeparatorChar)
+        $firstComponent = ($relative -split '[\\/]')[0]
+        -not $firstComponent.StartsWith('_')
     })
-    if ($allActiveSkillFiles.Count -ne $skillDirectories.Count) { $problems.Add('A SKILL.md exists outside a top-level active skill folder') }
+    if ($allActiveSkillFiles.Count -ne $skillDirectories.Count) {
+        $problems.Add('A SKILL.md exists outside a top-level active skill folder')
+    }
 }
-if ($problems.Count -gt 0) { $problems | ForEach-Object { Write-Error $_ }; exit 1 }
+
+if ($problems.Count -gt 0) {
+    $problems | ForEach-Object { Write-Error $_ }
+    exit 1
+}
+
 if (-not $SkipIndex) {
     $sb = [System.Text.StringBuilder]::new()
     [void]$sb.AppendLine('# Shared Skills Router (Auto-Generated)')
@@ -67,4 +102,5 @@ if (-not $SkipIndex) {
     [System.IO.File]::WriteAllText($indexPath, $sb.ToString(), [System.Text.UTF8Encoding]::new($false))
     Write-Host "Generated SKILLS_INDEX.md with $($catalog.Count) skills." -ForegroundColor Cyan
 }
+
 Write-Host "Validated $($skillDirectories.Count) skills under $SkillsRoot." -ForegroundColor Green
