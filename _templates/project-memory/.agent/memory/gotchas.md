@@ -1,2 +1,2 @@
 # Project Gotchas & Invariants
-- Keep entries atomic and verified (one rule per line); maximum 80 lines including this heading.
+- Keep entries atomic (1 line each, max 80 lines total). Prune with workflow-memory-gardener.

@@ -1,10 +1,10 @@
 # Project Map
-- Stack & Build: <fill during first session>
-- Quiet Test Command: <fill during first session>
-- Entry Points: <fill during first session>
+- Stack & Build: <language, framework, build command>
+- Quiet Test Command: <fast reliable verification command>
+- Entry Points: <main app/server/CLI files>
 
 ## Feature & Module Boundaries
-- <feature>: <path> -> depends on <dependency>
+- <feature>: `<path>` -> depends on `<module/schema/event>`
 
 ## Crystallized Workflows
-- None yet; add local playbooks under .agent/skills/ when patterns repeat.
+- None yet (created via workflow-skill-crystallizer when patterns repeat).

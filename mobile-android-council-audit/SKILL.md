@@ -43,10 +43,10 @@ Use for Android pre-release reviews, reliability pre-mortems, architecture criti
 ## Required references
 
 Read these references before the corresponding work:
-- `references/agent-rubrics.md` — specialist roles, inspection targets, and agent task contracts.
-- `references/android-audit-checklist.md` — broad coverage checklist and worst-case scenarios.
-- `references/report-template.md` — state, blackboard, finding, and final report schemas.
-- `references/analysis-state-and-resume.md` — checkpointing, fingerprints, delta audits, and resume rules.
+- [`references/agent-rubrics.md`](references/agent-rubrics.md) — specialist roles, inspection targets, and agent task contracts.
+- [`references/android-audit-checklist.md`](references/android-audit-checklist.md) — broad coverage checklist and worst-case scenarios.
+- [`references/report-template.md`](references/report-template.md) — state, blackboard, finding, and final report schemas.
+- [`references/analysis-state-and-resume.md`](references/analysis-state-and-resume.md) — checkpointing, fingerprints, delta audits, and resume rules.
 
 ## Phase 0: checkpoint-first recon and resume
 
@@ -178,7 +178,7 @@ Prefer measurements where available. Static inspection cannot establish actual C
 
 ## Phase 4: incremental report assembly
 
-Use `references/report-template.md`. Generate the final report section-by-section and checkpoint completed sections in state. Keep a concise executive summary and detailed evidence-backed findings.
+Use [`references/report-template.md`](references/report-template.md). Generate the final report section-by-section and checkpoint completed sections in state. Keep a concise executive summary and detailed evidence-backed findings.
 
 Required report sections:
 1. Executive verdict and health scorecard.
@@ -193,7 +193,7 @@ Required report sections:
 10. Prioritized remediation roadmap.
 11. Disagreements, assumptions, limitations, and deferred paths.
 
-Use the exact finding structure in `references/report-template.md`. Every finding must cite repository evidence and external sources where applicable. Do not invent line numbers or runtime measurements.
+Use the exact finding structure in [`references/report-template.md`](references/report-template.md). Every finding must cite repository evidence and external sources where applicable. Do not invent line numbers or runtime measurements.
 
 Prioritize actions:
 - Tier 1: immediate critical correctness, data-loss, security, or reliability risks.
