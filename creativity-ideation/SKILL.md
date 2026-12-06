@@ -5,6 +5,10 @@ description: Generate original, practical product, design, technical, or workflo
 
 # Creative Ideation
 
+- **Activate when:** Exploring multiple original product, technical, design, or workflow approaches before selecting a solution.
+- **Boundary / Pair with:** Use workflow-requirements-grill to resolve decision-changing constraints; use workflow-spec-planner after an idea is selected.
+
+
 Create novelty that is useful to the stated goal. Treat constraints as material for invention rather than obstacles to ignore.
 
 ## Explore deliberately
@@ -25,3 +29,7 @@ Read [references/divergence-and-convergence.md](references/divergence-and-conver
 ## Verification
 
 - Validate the leading idea against the non-negotiable constraints and define one observable signal that could disprove its value.
+
+## Output contract
+
+Return an Idea Shortlist with distinct concepts, target user value, mechanism, dependencies, risks/trade-offs, selection rationale, and the smallest useful validation experiment.

@@ -5,6 +5,10 @@ description: Convert repeated project implementation patterns into concise local
 
 # Skill Crystallizer
 
+- **Activate when:** A project workflow has repeated or uses a stable multi-file sequence worth capturing as a local playbook.
+- **Boundary / Pair with:** Use workflow-skill-author when a generic playbook is ready for promotion into the shared repository.
+
+
 Create a project-specific playbook when a workflow repeats at least twice or requires a stable sequence across three or more files.
 
 ## Scope and destination
@@ -50,3 +54,7 @@ description: <when to use this workflow and its outcome>
 ## Promotion
 
 Promote only generic workflows without project secrets or proprietary data. Validate and review before adding centrally. Never auto-copy local project memory into shared skills.
+
+## Output contract
+
+Return a Local Skill Blueprint containing trigger, ordered file touchpoints, invariants, verification command, trial status, and whether promotion to shared skills is justified.

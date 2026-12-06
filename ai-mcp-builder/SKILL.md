@@ -5,6 +5,10 @@ description: Build or debug Model Context Protocol servers and tool integrations
 
 # MCP Builder
 
+- **Activate when:** Creating or debugging MCP servers, tools, resources, prompts, provider adapters, or MCP authorization and transport behavior.
+- **Boundary / Pair with:** Use ai-agentic-workflows for orchestration design; use sec-vulnerability-audit for a broader authorized security review.
+
+
 Design an MCP server as a product boundary: its tools should be safe to discover, hard to misuse, and useful without hidden local knowledge.
 
 ## Tool and resource design
@@ -27,3 +31,7 @@ Read [references/tool-contracts.md](references/tool-contracts.md) when adding a 
 
 - Test discovery, valid and invalid requests, authorization denial, provider timeout, and a retry of every mutation.
 - Run the server through the target client when possible; protocol conformance alone does not prove the UX is usable.
+
+## Output contract
+
+Return an MCP Tool Contract & Verification Report containing tool/resource schemas, authorization scope, validation and error behavior, timeout/retry rules, protocol checks, and client usability results.

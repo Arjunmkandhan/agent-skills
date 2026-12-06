@@ -5,6 +5,10 @@ description: Compress completed multi-step work into verified project memory upd
 
 # Session Retrospective
 
+- **Activate when:** Finishing a meaningful multi-step coding session and preparing verified memory updates or a handoff.
+- **Boundary / Pair with:** Use workflow-memory-gardener for deeper pruning and workflow-skill-crystallizer when a repeatable implementation sequence has emerged.
+
+
 Run before finishing a multi-step feature, bug fix, investigation, or session with non-obvious failures. Convert discoveries into a compact, trustworthy starting point for the next agent.
 
 ## Distillation
@@ -29,3 +33,7 @@ Read [references/distillation-rules.md](references/distillation-rules.md) before
 ## Completion
 
 Confirm all memory files are within caps, referenced paths exist, and the handoff names the exact next action.
+
+## Output contract
+
+Return a Session Handoff with Goal, Completed, Decisions & Constraints, Blockers / Open Risks, and an exact Next Step, plus any verified memory updates made.

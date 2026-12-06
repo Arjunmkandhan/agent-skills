@@ -5,6 +5,10 @@ description: Turn non-trivial software requests into an evidence-based implement
 
 # Specification and Planning
 
+- **Activate when:** Planning a non-trivial feature, migration, or cross-file change after its important requirements are understood.
+- **Boundary / Pair with:** Use workflow-requirements-grill first when unresolved ambiguity would change the design; skip it when requirements are already sufficiently clear.
+
+
 Plan enough to remove important ambiguity without replacing the user's product decisions or adding an approval gate they did not request.
 
 ## Planning method
@@ -20,3 +24,7 @@ Read [references/plan-template.md](references/plan-template.md) for substantial 
 ## Verification
 
 - Cross-check the plan against actual call sites, tests, schemas, and repository conventions before presenting it as implementation-ready.
+
+## Output contract
+
+Return an Implementation Plan containing scope/non-goals, facts versus assumptions, architecture decisions, ordered file-level steps, dependencies, risks, acceptance criteria, and verification/rollback.

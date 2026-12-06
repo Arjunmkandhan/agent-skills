@@ -5,6 +5,10 @@ description: Prune stale project-memory entries, merge duplicates, and keep dura
 
 # Memory Gardener
 
+- **Activate when:** Pruning, deduplicating, or verifying project memory after codebase changes or when memory files exceed their limits.
+- **Boundary / Pair with:** Use workflow-session-retrospective to capture a completed session and workflow-skill-crystallizer to extract repeatable local workflows.
+
+
 Run after major refactors, module moves, architecture changes, or when a memory file exceeds its line cap.
 
 ## Gardening protocol
@@ -28,3 +32,7 @@ Read [references/pruning-checklist.md](references/pruning-checklist.md) before p
 ## Verification
 
 Confirm line caps, verify retained paths, remove contradictions, and summarize pruning in the current handoff.
+
+## Output contract
+
+Return a Memory Pruning Record listing verified paths/claims retained, stale or duplicate entries removed, line-cap results, and remaining unverified items.

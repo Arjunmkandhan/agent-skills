@@ -12,6 +12,7 @@ This repository contains shared, reusable agent skills. Treat its active skill f
 ## Skill authoring rules
 
 - Follow workflow-skill-author when creating or substantially revising a skill.
+- Every active SKILL.md must state Activate when and Boundary / Pair with near the top, end with a deterministic Output contract, and stay at or below 70 lines; place detailed material in references/.
 - YAML name must exactly match its folder name; descriptions must be actionable and at least 20 characters.
 - Keep SKILL.md focused. Put long checklists and examples in references/ and link them from the skill entrypoint.
 - Do not place project-specific memory, logs, credentials, or generated runtime state in this shared repository.

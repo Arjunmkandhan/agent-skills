@@ -5,6 +5,10 @@ description: Design unit and integration tests that specify behavior, protect ed
 
 # Unit and Integration Testing
 
+- **Activate when:** Writing or improving unit and integration tests for domain behavior, boundaries, and regressions.
+- **Boundary / Pair with:** Use workflow-debugger to establish a defect's root cause and workflow-safe-refactoring to characterize behavior before structural changes.
+
+
 Test observable behavior and domain invariants. Keep the test's failure message useful enough to guide the next change.
 
 ## Approach
@@ -20,3 +24,7 @@ Read [references/test-design.md](references/test-design.md) when choosing test d
 ## Verification
 
 - Confirm a meaningful defect or mutation causes the test to fail, then run the relevant test suite and its lint/type checks.
+
+## Output contract
+
+Return a Test Plan & Results containing behavior contracts, boundary cases, test-layer choices, commands/results, regression evidence, and untested risks.

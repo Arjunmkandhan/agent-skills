@@ -5,6 +5,10 @@ description: Build or review PyTorch training and evaluation pipelines with repr
 
 # PyTorch Training
 
+- **Activate when:** Building, training, evaluating, or reproducing a PyTorch model or experiment pipeline.
+- **Boundary / Pair with:** Use perf-profiling-optimization for measured CPU/GPU/memory bottlenecks; use workflow-debugger for a specific local defect.
+
+
 Make experiments comparable and restartable. A high metric is not meaningful until the data split, metric, and evaluation path are trustworthy.
 
 ## Data and experiments
@@ -25,3 +29,7 @@ Read [references/experiment-contract.md](references/experiment-contract.md) when
 
 - Overfit a tiny sample as a pipeline smoke test, resume from a checkpoint, and run deterministic evaluation twice.
 - Confirm metrics use the intended split and that serialized artifacts can be loaded by the serving or inference path.
+
+## Output contract
+
+Return an Experiment Record & Model Evaluation Summary containing data/split fingerprints, configuration and seed, metrics by relevant slice, checkpoint/artifact details, reproducibility checks, and limitations.

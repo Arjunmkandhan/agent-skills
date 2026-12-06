@@ -5,6 +5,10 @@ description: Design, implement, or evaluate LLM agent workflows with explicit st
 
 # Agentic Workflows
 
+- **Activate when:** Designing, implementing, or evaluating multi-step LLM agents, tool use, explicit state, approvals, or resumable automation.
+- **Boundary / Pair with:** Use workflow-spec-planner for product scope and delivery plans; use ai-mcp-builder for MCP server and tool contracts.
+
+
 Build a dependable workflow, not an unconstrained prompt loop. Start by identifying the user-visible outcome, permitted actions, irreversible boundaries, and the smallest state needed to resume work.
 
 ## Design
@@ -27,3 +31,7 @@ Read [references/evaluation-and-control.md](references/evaluation-and-control.md
 
 - Exercise a success path, a tool failure, malformed tool output, cancellation/resume, and a denied approval when applicable.
 - Confirm retries are idempotent and cannot repeat an external mutation.
+
+## Output contract
+
+Return an Agent Workflow Design & Evaluation Brief containing the goal, state/checkpoint model, tool contracts and permissions, approval boundaries, failure/retry policy, evaluation cases, and verification results.

@@ -5,6 +5,10 @@ description: Minimize token usage and context rot by reading compressed project 
 
 # Memory-First Context Budget
 
+- **Activate when:** Starting work in a repository with project memory or managing limited context during multi-step coding work.
+- **Boundary / Pair with:** Use workflow-session-retrospective for end-of-session memory updates and workflow-memory-gardener for pruning stale project memory.
+
+
 Treat context as a limited working set. Reuse durable project knowledge before rediscovering it, verify assumptions against source, and retain only high-signal state.
 
 ## Startup protocol
@@ -42,3 +46,7 @@ Read [references/handoff-format.md](references/handoff-format.md) for project-me
 ## Before finishing
 
 Run `workflow-session-retrospective` for meaningful multi-step work. Confirm checks actually ran and report unresolved risks accurately.
+
+## Output contract
+
+Return a Context Handoff listing verified project-memory files read, relevant paths and constraints, the 1–3 skills selected, current task state, and the next concrete action.

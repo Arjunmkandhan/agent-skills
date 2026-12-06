@@ -5,6 +5,10 @@ description: Build or run browser end-to-end tests for critical user journeys wi
 
 # Browser End-to-End Testing
 
+- **Activate when:** Designing or executing browser-based end-to-end tests for critical user journeys and integration behavior.
+- **Boundary / Pair with:** Use test-tdd-unit for fast lower-level coverage and workflow-ci-triage for remote CI failures or PR review threads.
+
+
 Use browser tests to protect high-value journeys and integration boundaries, not to duplicate unit-test coverage.
 
 ## Test design
@@ -25,3 +29,7 @@ Read [references/e2e-test-boundaries.md](references/e2e-test-boundaries.md) when
 ## Verification
 
 - Run locally in the same configuration used by CI when feasible, then verify failure artifacts are useful by intentionally breaking one assertion.
+
+## Output contract
+
+Return an E2E Coverage & Execution Report containing critical journeys, fixtures, browser/runtime configuration, assertions, run results, failure artifacts, and known flakiness or gaps.

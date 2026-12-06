@@ -5,6 +5,10 @@ description: Design scalable, reliable software systems and service boundaries u
 
 # System Design and Architecture
 
+- **Activate when:** Designing a new system or making a material cross-service, storage, reliability, or scalability decision.
+- **Boundary / Pair with:** Use workflow-requirements-grill when requirements change the architecture; use workflow-spec-planner to turn the selected design into implementation steps.
+
+
 Make architecture decisions traceable to product constraints. Start with the critical user flow, correctness requirements, expected scale, data sensitivity, and operational ownership—not a catalogue of technologies.
 
 ## Design method
@@ -25,3 +29,7 @@ Read [references/architecture-review.md](references/architecture-review.md) for 
 ## Verification
 
 - Validate critical invariants with sequence diagrams, load/failure tests, recovery exercises, and threat review appropriate to the system's risk.
+
+## Output contract
+
+Return an Architecture Decision Brief containing requirements and assumptions, component/data-flow diagram, ownership boundaries, capacity estimates, failure/recovery design, alternatives, and operational trade-offs.

@@ -5,6 +5,10 @@ description: Design or implement production APIs, including REST, GraphQL, and i
 
 # API Architecture
 
+- **Activate when:** Designing or changing REST, GraphQL, or internal service APIs and their contracts, authorization, or operational limits.
+- **Boundary / Pair with:** Use backend-auth-payments for identity and money flows; use backend-async-queues-caching for background processing and distributed caches.
+
+
 Begin with consumers and domain invariants. An endpoint is a stable contract, not a direct view of persistence models.
 
 ## Contract decisions
@@ -27,3 +31,7 @@ Read [references/api-contracts.md](references/api-contracts.md) for contract and
 
 - Test contract validation, auth/tenant isolation, pagination boundaries, idempotent retries, and dependency failure mapping.
 - Publish or run consumer contract checks when other services depend on the API.
+
+## Output contract
+
+Return an API Contract & Verification Report containing endpoint/schema changes, auth and tenancy rules, error semantics, compatibility plan, limits, and contract-test results.

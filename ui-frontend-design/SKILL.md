@@ -5,6 +5,10 @@ description: Design or implement polished web interfaces with a coherent visual 
 
 # Frontend Design
 
+- **Activate when:** Designing or implementing web interfaces, responsive layouts, reusable components, or visual interaction states.
+- **Boundary / Pair with:** Use ui-accessibility-audit for a dedicated accessibility review and web-react-nextjs for framework-specific rendering boundaries.
+
+
 Translate product goals and real content into an interface with hierarchy, rhythm, and clear actions. Do not add visual novelty that obscures use.
 
 ## Design decisions
@@ -25,3 +29,7 @@ Read [references/design-review.md](references/design-review.md) for a concise vi
 ## Verification
 
 - Check keyboard focus, contrast, zoom/reflow, and at least one small and one wide viewport before handing off.
+
+## Output contract
+
+Return a UI Design & Implementation Handoff containing information hierarchy, design tokens, responsive behavior, interaction states, accessibility checks, visual review, and verification results.

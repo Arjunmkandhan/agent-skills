@@ -5,6 +5,10 @@ description: Build containerized services and delivery workflows with reproducib
 
 # Containers and Cloud Delivery
 
+- **Activate when:** Building or deploying containers, configuring cloud infrastructure, or changing delivery and runtime configuration.
+- **Boundary / Pair with:** Use ops-observability-incidents for runtime telemetry and incident response; use devops-dependency-upgrades for package and toolchain changes.
+
+
 Optimize for repeatable delivery and recovery, not only a successful local build.
 
 ## Build and runtime
@@ -26,3 +30,7 @@ Read [references/release-operability.md](references/release-operability.md) for 
 
 - Build from a clean context, run the image as its configured user, and exercise health checks plus graceful termination.
 - Validate that a missing secret, unavailable dependency, and a failed rollout produce safe, diagnosable behavior.
+
+## Output contract
+
+Return a Deployment Readiness Pack containing build/runtime configuration, secret and permission boundaries, health/readiness behavior, rollout/rollback steps, and clean-build/runtime verification.

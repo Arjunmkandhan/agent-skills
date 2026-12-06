@@ -5,6 +5,10 @@ description: Build or review React and Next.js applications with clear server/cl
 
 # React and Next.js
 
+- **Activate when:** Building or reviewing React or Next.js routes, rendering, caching, data loading, or server/client boundaries.
+- **Boundary / Pair with:** Use ui-frontend-design for visual direction and ui-accessibility-audit for a dedicated accessibility review.
+
+
 Use the framework's data, rendering, and routing model deliberately. Keep interactive state close to its UI and server-only capabilities off the client boundary.
 
 ## Architecture
@@ -25,3 +29,7 @@ Read [references/rendering-and-data.md](references/rendering-and-data.md) when c
 ## Verification
 
 - Test production build, direct route navigation, refresh/deep links, error states, and server/client boundary behavior for changed routes.
+
+## Output contract
+
+Return a React/Next.js Change Summary containing route/rendering boundaries, data/cache behavior, client/server separation, error/loading states, and production-build/navigation verification.

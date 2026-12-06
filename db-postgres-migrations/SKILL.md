@@ -5,6 +5,10 @@ description: Design PostgreSQL schemas, queries, indexes, and safe migrations, e
 
 # PostgreSQL Migrations
 
+- **Activate when:** Changing PostgreSQL schemas, queries, indexes, data migrations, or live-database backfills.
+- **Boundary / Pair with:** Use backend-api-architecture for API contracts; use perf-profiling-optimization for measured query tuning and backend-async-queues-caching for outbox/worker design.
+
+
 Design for query patterns and operational change, not just entity diagrams. A migration is a deployment artifact with locking and rollback implications.
 
 ## Schema and query work
@@ -26,3 +30,7 @@ Read [references/live-migration-patterns.md](references/live-migration-patterns.
 
 - Apply migrations to an empty database and a production-like copy or fixture.
 - Test forward compatibility, backfill interruption/resume, query plans, and application rollback where relevant.
+
+## Output contract
+
+Return a Schema & Migration Plan containing schema/query changes, lock and backfill risks, compatibility/rollback approach, representative query-plan evidence, and migration test results.

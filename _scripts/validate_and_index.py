@@ -18,6 +18,7 @@ NAME_RE = re.compile(r"(?m)^name:\s*(?P<value>[^\s#]+)\s*$")
 DESCRIPTION_RE = re.compile(r"(?m)^description:\s*(?P<value>.+?)\s*$")
 MARKDOWN_LINK_RE = re.compile(r"!?\[[^\]]+\]\((?P<target>[^)]+)\)")
 PLACEHOLDER_RE = re.compile(r"(?m)^1\.\s*$|^-\s*$")
+MAX_SKILL_LINES = 70
 
 INDEX_HEADER = """# Shared Skills Router (Auto-Generated)
 
@@ -77,6 +78,16 @@ def validate_skill(root: Path, skill_dir: Path, errors: list[str]) -> tuple[str,
         errors.append(f"{skill_dir.name}: description is missing or too short")
     if PLACEHOLDER_RE.search(content):
         errors.append(f"{skill_dir.name}: contains an unfinished list placeholder")
+
+    line_count = len(content.splitlines())
+    if line_count > MAX_SKILL_LINES:
+        errors.append(f"{skill_dir.name}: SKILL.md has {line_count} lines; maximum is {MAX_SKILL_LINES}")
+    if not re.search(r"(?m)^- \\*\\*Activate when:\\*\\* .+$", content):
+        errors.append(f"{skill_dir.name}: SKILL.md must include an Activate when trigger")
+    if not re.search(r"(?m)^- \\*\\*Boundary / Pair with:\\*\\* .+$", content):
+        errors.append(f"{skill_dir.name}: SKILL.md must include a Boundary / Pair with handoff")
+    if not re.search(r"(?m)^## Output contract\\s*$", content):
+        errors.append(f"{skill_dir.name}: SKILL.md must include an Output contract section")
 
     for match in MARKDOWN_LINK_RE.finditer(content):
         target = match.group("target").strip()

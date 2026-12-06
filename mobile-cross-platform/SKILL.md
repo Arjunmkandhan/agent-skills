@@ -5,6 +5,10 @@ description: Build Flutter or React Native applications with native-quality inte
 
 # Cross-Platform Mobile
 
+- **Activate when:** Building or reviewing Flutter or React Native applications and platform-specific integration boundaries.
+- **Boundary / Pair with:** Use backend-api-architecture for service contracts and ui-accessibility-audit for web-specific accessibility work.
+
+
 Share product behavior where it helps; do not force a shared abstraction over platform conventions, permissions, or performance-critical code.
 
 ## Product and architecture
@@ -25,3 +29,7 @@ Read [references/mobile-platform-boundaries.md](references/mobile-platform-bound
 
 - Test supported OS versions and form factors, offline/slow network, denied permissions, interrupted deep links, and app relaunch.
 - Run native build and release checks for both platforms when the change touches shared code or native configuration.
+
+## Output contract
+
+Return a Cross-Platform Delivery Summary containing framework/platform decisions, shared versus native boundaries, offline/lifecycle behavior, dependency choices, supported-device checks, and build/test results.

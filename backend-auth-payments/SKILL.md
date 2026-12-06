@@ -5,6 +5,10 @@ description: Implement or review authentication, authorization, OAuth, payments,
 
 # Identity and Payments
 
+- **Activate when:** Implementing or reviewing login, sessions, OAuth, authorization, payment state, provider webhooks, or identity-sensitive operations.
+- **Boundary / Pair with:** Use backend-api-architecture for general API contracts; pair with sec-vulnerability-audit for an authorized security review.
+
+
 Treat identity and money flows as security-sensitive state machines. Preserve provider evidence and authorization context; do not infer either from client-controlled fields.
 
 ## Identity
@@ -27,3 +31,7 @@ Read [references/identity-and-payment-boundaries.md](references/identity-and-pay
 
 - Test unauthorized cross-tenant access, expired/revoked credentials, duplicate delivery, reordered webhook events, and provider timeouts.
 - Use provider test mode and fixtures; never run financial tests against live customer data without explicit authorization.
+
+## Output contract
+
+Return an Identity & Payment Security Report containing trust boundaries, authentication/authorization flows, transaction states, idempotency/webhook controls, risks, and negative-test results.

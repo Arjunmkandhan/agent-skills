@@ -5,6 +5,10 @@ description: Build Android applications in Kotlin and Jetpack Compose with lifec
 
 # Android Compose
 
+- **Activate when:** Building or changing native Android features implemented with Kotlin and Jetpack Compose.
+- **Boundary / Pair with:** Use mobile-android-ui-ux for product interaction and visual design; use mobile-android-council-audit for a separate read-only engineering audit.
+
+
 Keep UI declarative and state ownership explicit. Design around lifecycle changes, process death, and variable device conditions rather than the emulator's happy path.
 
 ## Architecture
@@ -25,3 +29,7 @@ Read [references/android-state-and-resilience.md](references/android-state-and-r
 ## Verification
 
 - Exercise rotation, background/foreground, process recreation where relevant, no-network behavior, permission denial, and at least one narrow and one large-screen layout.
+
+## Output contract
+
+Return an Android Compose Feature Summary containing changed screens/state contracts, lifecycle and persistence behavior, permission/offline states, accessibility/adaptive checks, and build/test results.

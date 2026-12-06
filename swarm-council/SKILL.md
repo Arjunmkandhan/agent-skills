@@ -5,6 +5,10 @@ description: Convene a structured ten-perspective council for complex decisions,
 
 # Swarm Council
 
+- **Activate when:** Making a complex decision or review that benefits from multiple independent specialist perspectives and adversarial critique.
+- **Boundary / Pair with:** Use workflow-requirements-grill to resolve missing decision inputs and workflow-spec-planner to plan an approved direction.
+
+
 Use this skill when a decision has meaningful tradeoffs, cross-functional impact, or uncertainty that benefits from independent critique. It is not a substitute for a single owner, subject-matter expertise, or user approval.
 
 ## Convene the council
@@ -25,3 +29,7 @@ Use this skill when a decision has meaningful tradeoffs, cross-functional impact
 
 - Check that the final recommendation respects the authority boundary and that each high-impact claim has evidence or a stated validation plan.
 - Save a compact decision record only when the decision will affect later work; do not preserve raw debate by default.
+
+## Output contract
+
+Return a Council Decision Record containing the neutral brief, specialist evidence, agreement/disagreement, strongest counterarguments, trade-off matrix, accountable recommendation, confidence, and next validation step.

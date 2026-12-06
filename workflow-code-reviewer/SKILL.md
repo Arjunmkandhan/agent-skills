@@ -5,6 +5,10 @@ description: Review code changes for correctness, regressions, security-relevant
 
 # Code Review
 
+- **Activate when:** Reviewing a diff, pull request, or implementation for correctness, regressions, security, and maintainability.
+- **Boundary / Pair with:** Use workflow-ci-triage for remote pipeline failures and PR thread resolution; use workflow-safe-refactoring when the requested change is primarily structural.
+
+
 Review the actual change in its repository context. Prioritize defects that matter to users or operators over style preferences.
 
 ## Review method
@@ -20,3 +24,7 @@ Read [references/review-findings.md](references/review-findings.md) when formatt
 ## Verification
 
 - Run focused checks when available. If checks cannot run, state exactly what remains unverified and why.
+
+## Output contract
+
+Return prioritized Code Review Findings with file/line evidence, trigger conditions, user/operator impact, severity, recommended correction, and checks run; state explicitly when no actionable findings were found.

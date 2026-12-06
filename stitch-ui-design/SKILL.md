@@ -5,6 +5,10 @@ description: Create or refine implementation-ready web and mobile interface conc
 
 # Stitch UI Design
 
+- **Activate when:** Creating or refining web or mobile interface concepts in Google Stitch for implementation handoff.
+- **Boundary / Pair with:** Use ui-frontend-design or mobile-android-ui-ux for implementation; a Stitch artifact is a design handoff, not a working product.
+
+
 Use Stitch to explore and communicate a deliberate design direction, then review the generated result as a design artifact—not as evidence that the product is implemented.
 
 ## Before generating
@@ -25,3 +29,7 @@ Read [references/stitch-prompt-and-review.md](references/stitch-prompt-and-revie
 ## Verification
 
 - Compare the final design against the requested user task and inspect it at the target form factors; identify any visual-only assumptions that need implementation work.
+
+## Output contract
+
+Return a Stitch Design Handoff containing the design direction, screens and states, reusable tokens/components, responsive rules, assets, unresolved assumptions, and implementation caveats.

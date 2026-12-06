@@ -5,6 +5,10 @@ description: Prepare branches, commits, pull requests, and releases with reviewa
 
 # Git and Release Workflow
 
+- **Activate when:** Preparing branches, commits, pull requests, releases, or rollback-aware delivery changes.
+- **Boundary / Pair with:** Use workflow-ci-triage for failing remote checks and review threads; use devops-dependency-upgrades for standalone dependency changes.
+
+
 Make changes easy to understand, test, deploy, and revert. Follow the repository's existing conventions before imposing a new one.
 
 ## Change management
@@ -20,3 +24,7 @@ Read [references/release-readiness.md](references/release-readiness.md) when pre
 ## Verification
 
 - Confirm the diff contains only intended changes and that the documented validation corresponds to the final commit/artifact.
+
+## Output contract
+
+Return a Release Summary containing branch/commit/PR or release identifiers, intended change scope, validation actually run, rollout/rollback notes, and unresolved remote checks.
