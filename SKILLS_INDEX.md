@@ -12,8 +12,10 @@
 
 | Domain | Skill | When to load | Entrypoint |
 | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | ai | ai-agentic-workflows | Design, implement, or evaluate LLM agent workflows with explicit state, bounded tool use, approvals, and measurable outcomes. | ai-agentic-workflows/SKILL.md |
 | ai | ai-mcp-builder | Build or debug Model Context Protocol servers and tool integrations with stable contracts, least privilege, and observable failures. | ai-mcp-builder/SKILL.md |
+| architecture | architecture-improve-codebase | Explore architectural friction and propose evidence-backed refactors that deepen modules, improve seams, and increase testability. | architecture-improve-codebase/SKILL.md |
 | architecture | architecture-system-design | Design scalable, reliable software systems and service boundaries using explicit requirements, capacity assumptions, failure modes, and operational tradeoffs. | architecture-system-design/SKILL.md |
 | backend | backend-api-architecture | Design or implement production APIs, including REST, GraphQL, and internal services, with clear contracts and operational boundaries. | backend-api-architecture/SKILL.md |
 | backend | backend-async-queues-caching | Design and review asynchronous job queues, event consumers, retries, dead-letter handling, and distributed caching with safe invalidation. | backend-async-queues-caching/SKILL.md |
@@ -22,6 +24,7 @@
 | db | db-postgres-migrations | Design PostgreSQL schemas, queries, indexes, and safe migrations, especially for production systems with live traffic. | db-postgres-migrations/SKILL.md |
 | devops | devops-dependency-upgrades | Plan and execute dependency, framework, and toolchain upgrades safely with changelog review, lockfile hygiene, and regression verification. | devops-dependency-upgrades/SKILL.md |
 | devops | devops-docker-cloud | Build containerized services and delivery workflows with reproducible builds, safe configuration, and production-ready operations. | devops-docker-cloud/SKILL.md |
+| devops | devops-oxlint-migration | Adopt and migrate JavaScript or TypeScript repositories to a strict Oxlint configuration while preserving type-check coverage and reviewable rule changes. | devops-oxlint-migration/SKILL.md |
 | docs | docs-technical-writing | Write and maintain concise, code-accurate READMEs, Architecture Decision Records (ADRs), API guides, and operational runbooks. | docs-technical-writing/SKILL.md |
 | ml | ml-pytorch-training | Build or review PyTorch training and evaluation pipelines with reproducible data, trustworthy metrics, and recoverable experiments. | ml-pytorch-training/SKILL.md |
 | mobile | mobile-android-compose | Build Android applications in Kotlin and Jetpack Compose with lifecycle-aware state, adaptive UI, and resilient local behavior. | mobile-android-compose/SKILL.md |
@@ -36,12 +39,18 @@
 | test | test-browser-e2e | Build or run browser end-to-end tests for critical user journeys with stable, user-visible assertions. | test-browser-e2e/SKILL.md |
 | test | test-tdd-unit | Design unit and integration tests that specify behavior, protect edge cases, and provide fast feedback while implementing changes. | test-tdd-unit/SKILL.md |
 | ui | ui-accessibility-audit | Audit or implement web UI accessibility using semantic structure, keyboard behavior, accessible names, and user-tested interaction patterns. | ui-accessibility-audit/SKILL.md |
+| ui | ui-better-interface | Conduct an evidence-based holistic interface review across accessibility, layout, writing, typography, color, visual polish, and motion. | ui-better-interface/SKILL.md |
+| ui | ui-design-pipeline | Orchestrate a complete UI improvement in the required sequence: Impeccable, Better Interface, then Emil motion design and engineering. | ui-design-pipeline/SKILL.md |
+| ui | ui-emil-motion | Design, implement, review, and optimize purposeful interface animation using precise easing, timing, interruptibility, gesture physics, and frame-budget discipline. | ui-emil-motion/SKILL.md |
 | ui | ui-frontend-design | Design or implement polished web interfaces with a coherent visual system, responsive behavior, and intentional interaction states. | ui-frontend-design/SKILL.md |
+| ui | ui-impeccable | Design, redesign, critique, audit, polish, harden, and refine web or native interfaces with strong product context and deliberate visual craft. | ui-impeccable/SKILL.md |
 | web | web-react-nextjs | Build or review React and Next.js applications with clear server/client boundaries, accessible components, and measured performance. | web-react-nextjs/SKILL.md |
 | workflow | workflow-ci-triage | Diagnose failing CI pipelines and resolve pull request review comments systematically without downloading bloated logs or introducing regressions. | workflow-ci-triage/SKILL.md |
 | workflow | workflow-code-reviewer | Review code changes for correctness, regressions, security-relevant behavior, and maintainability; return prioritized, evidence-based findings. | workflow-code-reviewer/SKILL.md |
 | workflow | workflow-context-budget | Minimize token usage and context rot by reading compressed project memory first, using targeted file slices, and keeping tool output concise. | workflow-context-budget/SKILL.md |
+| workflow | workflow-create-verification-skill | Build a project-local agent playbook that launches, drives, observes, and verifies real user-facing application behavior. | workflow-create-verification-skill/SKILL.md |
 | workflow | workflow-debugger | Diagnose and fix software defects through reproducible evidence, root-cause analysis, narrowly scoped changes, and regression verification. | workflow-debugger/SKILL.md |
+| workflow | workflow-deslop-duplication | Detect, prioritize, and prevent duplicated implementation patterns using repository search and Deslop when available. | workflow-deslop-duplication/SKILL.md |
 | workflow | workflow-git-release | Prepare branches, commits, pull requests, and releases with reviewable scope, accurate change communication, and recoverable delivery steps. | workflow-git-release/SKILL.md |
 | workflow | workflow-memory-gardener | Prune stale project-memory entries, merge duplicates, and keep durable agent context compact as a codebase evolves. | workflow-memory-gardener/SKILL.md |
 | workflow | workflow-requirements-grill | Surface hidden edge cases, ambiguous contracts, and implicit constraints before writing implementation plans or code for underspecified requests. | workflow-requirements-grill/SKILL.md |
@@ -50,3 +59,4 @@
 | workflow | workflow-skill-author | Create, update, and validate maintainable agent skills with consistent frontmatter, focused instructions, references, and generated routing metadata. | workflow-skill-author/SKILL.md |
 | workflow | workflow-skill-crystallizer | Convert repeated project implementation patterns into concise local SKILL.md playbooks so future agents can execute them without rediscovery. | workflow-skill-crystallizer/SKILL.md |
 | workflow | workflow-spec-planner | Turn non-trivial software requests into an evidence-based implementation plan with scope, decisions, risks, and verifiable acceptance criteria. | workflow-spec-planner/SKILL.md |
+| workflow | workflow-thermo-nuclear-quality-review | Perform a rigorous structural code-quality review focused on maintainability, abstractions, complexity growth, file size, and architectural fit. | workflow-thermo-nuclear-quality-review/SKILL.md |
