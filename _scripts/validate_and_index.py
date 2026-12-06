@@ -82,11 +82,11 @@ def validate_skill(root: Path, skill_dir: Path, errors: list[str]) -> tuple[str,
     line_count = len(content.splitlines())
     if line_count > MAX_SKILL_LINES:
         errors.append(f"{skill_dir.name}: SKILL.md has {line_count} lines; maximum is {MAX_SKILL_LINES}")
-    if not re.search(r"(?m)^- \\*\\*Activate when:\\*\\* .+$", content):
+    if not re.search(r"(?m)^- \*\*Activate when:\*\* .+$", content):
         errors.append(f"{skill_dir.name}: SKILL.md must include an Activate when trigger")
-    if not re.search(r"(?m)^- \\*\\*Boundary / Pair with:\\*\\* .+$", content):
+    if not re.search(r"(?m)^- \*\*Boundary / Pair with:\*\* .+$", content):
         errors.append(f"{skill_dir.name}: SKILL.md must include a Boundary / Pair with handoff")
-    if not re.search(r"(?m)^## Output contract\\s*$", content):
+    if not re.search(r"(?m)^## Output contract\s*$", content):
         errors.append(f"{skill_dir.name}: SKILL.md must include an Output contract section")
 
     for match in MARKDOWN_LINK_RE.finditer(content):

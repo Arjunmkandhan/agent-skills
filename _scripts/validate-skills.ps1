@@ -39,11 +39,11 @@ foreach ($skill in $skillDirectories) {
         $problems.Add("$($skill.Name): contains an unfinished list placeholder")
     }
 
-    $lineCount = ($content -split '\\r?\\n').Count
+    $lineCount = ($content -split '\r?\n').Count
     if ($lineCount -gt 70) { $problems.Add("$($skill.Name): SKILL.md has $lineCount lines; maximum is 70") }
-    if ($content -notmatch '(?m)^- \\*\\*Activate when:\\*\\* .+$') { $problems.Add("$($skill.Name): SKILL.md must include an Activate when trigger") }
-    if ($content -notmatch '(?m)^- \\*\\*Boundary / Pair with:\\*\\* .+$') { $problems.Add("$($skill.Name): SKILL.md must include a Boundary / Pair with handoff") }
-    if ($content -notmatch '(?m)^## Output contract\\s*$') { $problems.Add("$($skill.Name): SKILL.md must include an Output contract section") }
+    if ($content -notmatch '(?m)^- \*\*Activate when:\*\* .+$') { $problems.Add("$($skill.Name): SKILL.md must include an Activate when trigger") }
+    if ($content -notmatch '(?m)^- \*\*Boundary / Pair with:\*\* .+$') { $problems.Add("$($skill.Name): SKILL.md must include a Boundary / Pair with handoff") }
+    if ($content -notmatch '(?m)^## Output contract\s*$') { $problems.Add("$($skill.Name): SKILL.md must include an Output contract section") }
 
     foreach ($match in [regex]::Matches($content, '\[[^\]]+\]\((?<target>[^)]+)\)')) {
         $target = $match.Groups['target'].Value
