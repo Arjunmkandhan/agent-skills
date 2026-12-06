@@ -14,6 +14,7 @@
 | --- | --- | --- | --- |
 | ai | ai-agentic-workflows | Design, implement, or evaluate LLM agent workflows with explicit state, bounded tool use, approvals, and measurable outcomes. | ai-agentic-workflows/SKILL.md |
 | ai | ai-mcp-builder | Build or debug Model Context Protocol servers and tool integrations with stable contracts, least privilege, and observable failures. | ai-mcp-builder/SKILL.md |
+| architecture | architecture-improve-codebase | Explore architectural friction and propose evidence-backed refactors that deepen modules, improve seams, and increase testability. | architecture-improve-codebase/SKILL.md |
 | architecture | architecture-system-design | Design scalable, reliable software systems and service boundaries using explicit requirements, capacity assumptions, failure modes, and operational tradeoffs. | architecture-system-design/SKILL.md |
 | backend | backend-api-architecture | Design or implement production APIs, including REST, GraphQL, and internal services, with clear contracts and operational boundaries. | backend-api-architecture/SKILL.md |
 | backend | backend-async-queues-caching | Design and review asynchronous job queues, event consumers, retries, dead-letter handling, and distributed caching with safe invalidation. | backend-async-queues-caching/SKILL.md |
@@ -39,6 +40,9 @@
 | ui | ui-frontend-design | Design or implement polished web interfaces with a coherent visual system, responsive behavior, and intentional interaction states. | ui-frontend-design/SKILL.md |
 | web | web-react-nextjs | Build or review React and Next.js applications with clear server/client boundaries, accessible components, and measured performance. | web-react-nextjs/SKILL.md |
 | workflow | workflow-ci-triage | Diagnose failing CI pipelines and resolve pull request review comments systematically without downloading bloated logs or introducing regressions. | workflow-ci-triage/SKILL.md |
+| workflow | workflow-create-verification-skill | Build a project-local agent playbook that launches, drives, observes, and verifies real user-facing application behavior. | workflow-create-verification-skill/SKILL.md |
+| workflow | workflow-deslop-duplication | Detect, prioritize, and prevent duplicated implementation patterns using repository search and Deslop when available. | workflow-deslop-duplication/SKILL.md |
+| workflow | workflow-thermo-nuclear-quality-review | Perform a rigorous structural code-quality review focused on maintainability, abstractions, complexity growth, file size, and architectural fit. | workflow-thermo-nuclear-quality-review/SKILL.md |
 | workflow | workflow-code-reviewer | Review code changes for correctness, regressions, security-relevant behavior, and maintainability; return prioritized, evidence-based findings. | workflow-code-reviewer/SKILL.md |
 | workflow | workflow-context-budget | Minimize token usage and context rot by reading compressed project memory first, using targeted file slices, and keeping tool output concise. | workflow-context-budget/SKILL.md |
 | workflow | workflow-debugger | Diagnose and fix software defects through reproducible evidence, root-cause analysis, narrowly scoped changes, and regression verification. | workflow-debugger/SKILL.md |
