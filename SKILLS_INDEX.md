@@ -12,7 +12,6 @@
 
 | Domain | Skill | When to load | Entrypoint |
 | --- | --- | --- | --- |
-| --- | --- | --- | --- |
 | ai | ai-agentic-workflows | Design, implement, or evaluate LLM agent workflows with explicit state, bounded tool use, approvals, and measurable outcomes. | ai-agentic-workflows/SKILL.md |
 | ai | ai-mcp-builder | Build or debug Model Context Protocol servers and tool integrations with stable contracts, least privilege, and observable failures. | ai-mcp-builder/SKILL.md |
 | architecture | architecture-improve-codebase | Explore architectural friction and propose evidence-backed refactors that deepen modules, improve seams, and increase testability. | architecture-improve-codebase/SKILL.md |
@@ -26,6 +25,17 @@
 | devops | devops-docker-cloud | Build containerized services and delivery workflows with reproducible builds, safe configuration, and production-ready operations. | devops-docker-cloud/SKILL.md |
 | devops | devops-oxlint-migration | Adopt and migrate JavaScript or TypeScript repositories to a strict Oxlint configuration while preserving type-check coverage and reviewable rule changes. | devops-oxlint-migration/SKILL.md |
 | docs | docs-technical-writing | Write and maintain concise, code-accurate READMEs, Architecture Decision Records (ADRs), API guides, and operational runbooks. | docs-technical-writing/SKILL.md |
+| li | li-audit | Audit LinkedIn posts and analytics using engagement rate, reach multiple, comment ratio, and evidence-backed recommendations. | li-audit/SKILL.md |
+| li | li-carousel | Draft LinkedIn document carousels with a compelling cover, sequential slide copy, companion post and approved PDF layout. | li-carousel/SKILL.md |
+| li | li-comment | Draft specific LinkedIn comments using nine comment types, distinct options, and truthful evidence. | li-comment/SKILL.md |
+| li | li-dm | Draft personalized LinkedIn connection notes, first direct messages and respectful follow-ups for legitimate individual outreach. | li-dm/SKILL.md |
+| li | li-human | Edit LinkedIn drafts for natural personal voice using local typography, vocabulary and structural checks; report heuristic scores honestly. | li-human/SKILL.md |
+| li | li-inbox | Triage user-provided LinkedIn messages into leads, recruiters, peers, requests and spam; draft prioritized replies. | li-inbox/SKILL.md |
+| li | li-plan | Build a LinkedIn weekly content and engagement plan with authentic themes, hook formulas, audience timing and account evidence. | li-plan/SKILL.md |
+| li | li-post | Write LinkedIn posts from real ideas using 21 hook formulas, three hook options, a full voice-matched draft and manual approval. | li-post/SKILL.md |
+| li | li-profile | Evaluate a LinkedIn profile using a 12-part 100-point rubric and rewrite its weakest sections using truthful evidence. | li-profile/SKILL.md |
+| li | li-reply | Prioritize and draft replies to comments on the user's LinkedIn posts by substance, leads, peers, support and noise. | li-reply/SKILL.md |
+| li | li-repurpose | Extract independent LinkedIn post angles from long-form assets, vary hook formulas and plan fact-grounded drafts. | li-repurpose/SKILL.md |
 | ml | ml-pytorch-training | Build or review PyTorch training and evaluation pipelines with reproducible data, trustworthy metrics, and recoverable experiments. | ml-pytorch-training/SKILL.md |
 | mobile | mobile-android-compose | Build Android applications in Kotlin and Jetpack Compose with lifecycle-aware state, adaptive UI, and resilient local behavior. | mobile-android-compose/SKILL.md |
 | mobile | mobile-android-council-audit | Run a read-only, adversarial multi-agent audit of native Android applications and produce an evidence-backed, resumable engineering report without changing application code. | mobile-android-council-audit/SKILL.md |
