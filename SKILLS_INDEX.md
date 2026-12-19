@@ -16,6 +16,7 @@
 | ai | ai-mcp-builder | Build or debug Model Context Protocol servers and tool integrations with stable contracts, least privilege, and observable failures. | ai-mcp-builder/SKILL.md |
 | architecture | architecture-improve-codebase | Explore architectural friction and propose evidence-backed refactors that deepen modules, improve seams, and increase testability. | architecture-improve-codebase/SKILL.md |
 | architecture | architecture-system-design | Design scalable, reliable software systems and service boundaries using explicit requirements, capacity assumptions, failure modes, and operational tradeoffs. | architecture-system-design/SKILL.md |
+| automation | automation-browser-use | Automate authorized browser interactions and inspect dynamic websites using Browser Use CLI or a compatible browser automation tool. | automation-browser-use/SKILL.md |
 | backend | backend-api-architecture | Design or implement production APIs, including REST, GraphQL, and internal services, with clear contracts and operational boundaries. | backend-api-architecture/SKILL.md |
 | backend | backend-async-queues-caching | Design and review asynchronous job queues, event consumers, retries, dead-letter handling, and distributed caching with safe invalidation. | backend-async-queues-caching/SKILL.md |
 | backend | backend-auth-payments | Implement or review authentication, authorization, OAuth, payments, and webhooks where identity and financial state require strict controls. | backend-auth-payments/SKILL.md |
@@ -36,6 +37,7 @@
 | li | li-profile | Evaluate a LinkedIn profile using a 12-part 100-point rubric and rewrite its weakest sections using truthful evidence. | li-profile/SKILL.md |
 | li | li-reply | Prioritize and draft replies to comments on the user's LinkedIn posts by substance, leads, peers, support and noise. | li-reply/SKILL.md |
 | li | li-repurpose | Extract independent LinkedIn post angles from long-form assets, vary hook formulas and plan fact-grounded drafts. | li-repurpose/SKILL.md |
+| media | media-remotion-video | Create, preview, test and render programmatic videos with Remotion and React, including captions, animation, media and video application integrations. | media-remotion-video/SKILL.md |
 | ml | ml-pytorch-training | Build or review PyTorch training and evaluation pipelines with reproducible data, trustworthy metrics, and recoverable experiments. | ml-pytorch-training/SKILL.md |
 | mobile | mobile-android-compose | Build Android applications in Kotlin and Jetpack Compose with lifecycle-aware state, adaptive UI, and resilient local behavior. | mobile-android-compose/SKILL.md |
 | mobile | mobile-android-council-audit | Run a read-only, adversarial multi-agent audit of native Android applications and produce an evidence-backed, resumable engineering report without changing application code. | mobile-android-council-audit/SKILL.md |

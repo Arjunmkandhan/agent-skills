@@ -26,6 +26,14 @@ Translate product goals and real content into an interface with hierarchy, rhyth
 
 Read [references/design-review.md](references/design-review.md) for a concise visual and responsive review pass.
 
+## Distinctive visual direction
+
+- For a new design or an intentional redesign, make aesthetic decisions from the product's subject, audience and real content rather than repeating familiar dashboard or landing-page patterns.
+- Compare a compact palette/type/layout plan to the brief before coding. Make typography, visual hierarchy and motion convey meaning; avoid decorative labels, identical card grids and gratuitous effects unless the brief justifies them.
+- Preserve existing design systems and user requirements; distinctive design is not permission to add unrelated changes.
+
+Load [Anthropic's frontend-design guidance](references/anthropic-frontend-design/UPSTREAM.md) for detailed visual direction and critique. See its [source and license notes](references/anthropic-frontend-design/SOURCE.md).
+
 ## Verification
 
 - Check keyboard focus, contrast, zoom/reflow, and at least one small and one wide viewport before handing off.

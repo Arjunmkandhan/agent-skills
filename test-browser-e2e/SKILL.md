@@ -6,7 +6,7 @@ description: Build or run browser end-to-end tests for critical user journeys wi
 # Browser End-to-End Testing
 
 - **Activate when:** Designing or executing browser-based end-to-end tests for critical user journeys and integration behavior.
-- **Boundary / Pair with:** Use test-tdd-unit for fast lower-level coverage and workflow-ci-triage for remote CI failures or PR review threads.
+- **Boundary / Pair with:** Use test-tdd-unit for fast lower-level coverage and workflow-ci-triage for remote CI failures or PR review threads; pair with [automation-browser-use](../automation-browser-use/SKILL.md) for authorized exploratory browser interaction.
 
 
 Use browser tests to protect high-value journeys and integration boundaries, not to duplicate unit-test coverage.
